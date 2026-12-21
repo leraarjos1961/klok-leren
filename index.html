@@ -250,7 +250,7 @@ function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=
    finish(ok,"",b)};
   if(sp){b.innerHTML=`<div class="num">${i+1}</div><div class="two"><button class="ic pl2" aria-label="luister ${i+1}">${EAR}</button><button class="ic pk" aria-label="kies ${i+1}">${CK}</button></div>`;
    b.querySelector(".pl2").onclick=()=>speak(say(c));b.querySelector(".pk").onclick=choose}
-  else{b.innerHTML=af=="analog"?analog(c):af=="digital"?dig(c):say(c);b.onclick=()=>{choose();if(af=="spoken")setTimeout(()=>speak(say(c)),snd?700:0)}}
+  else{b.innerHTML=af=="analog"?analog(c):af=="digital"?dig(c):say(c);b.onclick=choose}
   g.appendChild(b)})}
 function addChk(o,fn){const b=document.createElement("button");b.className="act";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 const H={
