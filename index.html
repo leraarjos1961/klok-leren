@@ -196,7 +196,7 @@ function dagIcon(h){const i=didx(h),sky=["#1f3b4d","#fdebd0","#d6edf3","#f3c9bd"
  else if(i==1)x=`<circle cx="40" cy="42" r="19" fill="#f5921e" opacity=".25"/>`+rays(40,42,16,21,[-170,-140,-110,-80,-50,-20],"#f5921e")+`<circle cx="40" cy="42" r="12" fill="#f5921e"/>`;
  else if(i==2)x=`<circle cx="40" cy="22" r="19" fill="#f7c600" opacity=".25"/>`+rays(40,22,16,21,[0,45,90,135,180,225,270,315],"#f7c600")+`<circle cx="40" cy="22" r="12" fill="#f7c600"/>`;
  else x=`<circle cx="40" cy="36" r="19" fill="#c8352a" opacity=".22"/><circle cx="40" cy="36" r="12" fill="#c8352a"/>`;
- return `<div class="ddw"><svg viewBox="0 0 80 56" role="img" aria-label="${dagdeel(h)}"><rect width="80" height="42" fill="${sky}"/>${x}<rect y="42" width="80" height="14" fill="${gr}"/></svg>${ALFA?"":`<span>${dagdeel(h)}</span>`}</div>`}
+ return `<div class="ddw"><svg viewBox="0 0 80 56" role="img" aria-label="${dagdeel(h)}"><rect width="80" height="42" fill="${sky}"/>${x}<rect y="42" width="80" height="14" fill="${gr}"/></svg></div>`}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 let snd=!(S&&S.snd===false),lvl=Math.min(6,(S&&S.lvl)||1),mode=(S&&(S.mode=="kies"||S.mode=="zelf")&&S.mode)||"kies",good=0,total=0,done=false,last=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({lvl,mode,snd}))}catch(e){}}
@@ -255,7 +255,7 @@ function easy(t){const f=shuf(["analog","digital","spoken"]),qf=f[0],af=f[1],ai=
   g.appendChild(b)})}
 function addChk(o,fn){const b=document.createElement("button");b.className="act chk";b.textContent="controleer";b.onclick=()=>{if(!done)fn(b)};o.appendChild(b);return b}
 const H={
-hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div><p class="hint">Draai aan de lange wijzer. De korte wijzer draait vanzelf mee.</p>`;
+hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="terug">${CHEV("M15 5l-7 7 7 7")}</button><div class="q" style="min-height:0">${analog({h:0,m:0},true)}</div><button class="arw" id="bf" aria-label="verder">${CHEV("M9 5l7 7-7 7")}</button></div>`;
  const svg=o.querySelector("svg.cl"),hg=svg.querySelector(".hg"),mg=svg.querySelector(".mg");let tot=0,drag=false;
  const upd=()=>{hg.setAttribute("transform",`rotate(${tot*.5} 100 100)`);mg.setAttribute("transform",`rotate(${(tot%60)*6} 100 100)`)};
  const move=d=>{if(done)return;tot=((tot+d)%720+720)%720;upd()};
@@ -269,7 +269,7 @@ hands(t,o){o.innerHTML=`<div class="hw"><button class="arw" id="bb" aria-label="
  svg.addEventListener("pointerdown",e=>{drag=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}set(e)});svg.addEventListener("pointermove",e=>{if(drag)set(e)});svg.addEventListener("pointerup",()=>drag=false);
  addChk(o,b=>{const ok=tot==(t.h%12)*60+t.m;b.classList.add("hide");drag=false;$("bb").disabled=$("bf").disabled=true;finish(ok,"",$("q"));
   if(!ok){const d=fixCard(o,`${analog(t)}<div class="big" style="font-size:2.6rem">${dig(t)}</div>`)}})},
-type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div><p class="hint">Schrijf in 24-uursnotatie, bv. 15:00.</p>`;
+type(t,o){o.innerHTML=`<div class="typ"><label>uur<input id="ih" inputmode="numeric" maxlength="2" autocomplete="off"></label><span aria-hidden="true">:</span><label>minuten<input id="im" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>`;
  addChk(o,b=>{const h=$("ih").value,m=$("im").value;if(h===""||m===""){$("fb").className="fb no";$("fb").textContent="Vul uur en minuten in.";return}
   const ok=+m==t.m&&+h==t.h;b.classList.add("hide");$("ih").disabled=$("im").disabled=true;finish(ok,"",$("q"));
   if(!ok){const d=fixCard(o,`<div class="big" style="font-size:4.4rem">${dig(t)}</div>${EARB}`);d.querySelector("button").onclick=()=>speak(say(t))}})},
